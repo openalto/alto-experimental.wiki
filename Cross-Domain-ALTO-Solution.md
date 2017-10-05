@@ -369,7 +369,7 @@ Content-Type: application/json
     [0, 2, 3],
     [1, 2, 4],
   ],
-  "property-map": {
+  "property-map": [
     {
       "availbw": 100000000
     },
@@ -385,7 +385,7 @@ Content-Type: application/json
     {
       "availbw": 10000000
     }
-  }
+  ]
 }
 ```
 
