@@ -137,7 +137,7 @@ Content-Length: [TBD]
 Content-Type: application/json
 
 {
-  "flow-cost-map": [
+  "flow-paths": [
     ["ane:as-link0", "ane:as-link1"],
     ["ane:as-link0", "ane:as-link2", "ane:as-link3"]
   ],
