@@ -67,31 +67,7 @@ data ASSpec = ASHop String String
 NextHop :: FlowSpec -> ASSpec
 ```
 
-# ALTO Protocol Extensions #
 
-The legacy ALTO protocol (which has been published since 2014) has not met some
-emerging network traffic optimization requirements. Some protocol extensions for
-ALTO have been introduced. The following is some extensions we are using for
-cross-domain ALTO solution.
-
-## ALTO Protocol Extension: Path Vector ##
-
-The cross-domain ALTO solution requires the ALTO protocol extension **Path
-Vector** to extend the ALTO response schema for **Path Query** and **Resource
-Query** functions.
-
-The specification of Path Vector is as defined by the IETF
-Internet-Draft
-[draft-yang-alto-path-vector](https://datatracker.ietf.org/doc/draft-ietf-alto-path-vector/).
-
-## ALTO Protocol Extension: Flow-based Cost Query ##
-
-The cross-domain ALTO solution also requires the ALTO protocol extension
-**Flow-based Cost Query** to extend the ALTO request schema.
-
-The specification of FLow-based Cost Query is as defined by the IETF
-Internet-Draft
-[draft-gao-alto-fcs](https://datatracker.ietf.org/doc/draft-gao-alto-fcs/).
 
 # ALTO in Cross-Domain Use Cases #
 
@@ -692,3 +668,31 @@ Content-Type: application/alto-propmap+json
   }
 }
 ```
+
+# ALTO Protocol Extensions #
+
+The legacy ALTO protocol (which has been published since 2014) has not met some
+emerging network traffic optimization requirements. Some protocol extensions for
+ALTO have been introduced. The following is some extensions we are using for
+cross-domain ALTO solution.
+
+## ALTO Protocol Extension: Path Vector ##
+
+The cross-domain ALTO solution requires the ALTO protocol extension **Path
+Vector** to extend the ALTO response schema for **Path Query** and **Resource
+Query** functions.
+
+The specification of Path Vector is as defined by the IETF
+Internet-Draft
+[draft-yang-alto-path-vector](https://datatracker.ietf.org/doc/draft-ietf-alto-path-vector/).
+
+## ALTO Protocol Extension: Flow-based Cost Query ##
+
+The cross-domain ALTO solution also requires the ALTO protocol extension
+**Flow-based Cost Query** to extend the ALTO request schema.
+
+The specification of FLow-based Cost Query is as defined by the IETF
+Internet-Draft
+[draft-gao-alto-fcs](https://datatracker.ietf.org/doc/draft-gao-alto-fcs/).
+
+
