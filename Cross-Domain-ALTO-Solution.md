@@ -141,7 +141,7 @@ Content-Type: application/json
     [0, 1],
     [0, 2, 3]
   ],
-  "property-map": [
+  "path-property": [
     {
       "domain-id": "as1",
       "ingress-port": null,
@@ -369,7 +369,7 @@ Content-Type: application/json
     [0, 2, 3],
     [1, 2, 4],
   ],
-  "property-map": [
+  "resource-property": [
     {
       "availbw": 100000000
     },
