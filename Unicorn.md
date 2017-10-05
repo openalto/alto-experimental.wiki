@@ -9,12 +9,12 @@ definitions:
     pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$
   FlowSpec:
     required:
-    - src
-    - dst
+    - srcIP
+    - dstIP
     properties:
-      src:
+      srcIP:
         $ref: "#/definitions/Ipv4Addr"
-      dst:
+      dstIP:
         $ref: "#/definitions/Ipv4Addr"
   QueryDesc:
     required:
@@ -68,15 +68,12 @@ definitions:
         type: string
   PathQueryRequest:
     required:
-    - flows
-    - ingress-point
+    - queries
     properties:
-      flows:
+      queries:
         type: array
         items:
-          $ref: "#/definitions/FlowSpec"
-      ingress-point:
-        type: $ref: "#/definitions/Ipv4Addr"
+          $ref: "#/definitions/QuerySpec"
   PathQueryResponse:
     required:
     - flow-paths
