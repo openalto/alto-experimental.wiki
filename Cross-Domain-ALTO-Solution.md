@@ -122,7 +122,7 @@ Accept: application/json
     },
     {
       "src": "10.0.1.101",
-      "dst": "10.0.4.100",
+      "dst": "10.0.3.100",
       "ingress": null
     }
   ]
@@ -138,31 +138,28 @@ Content-Type: application/json
 
 {
   "flow-paths": [
-    ["ane:as-link0", "ane:as-link1"],
-    ["ane:as-link0", "ane:as-link2", "ane:as-link3"]
+    [0, 1],
+    [0, 2, 3]
   ],
-  "property-map": {
-    "ane:as-link0": {
-      "next-hop-as": "as1",
+  "property-map": [
+    {
+      "domain-id": "as1",
       "ingress-port": null,
-      "availbw": 999999999999999
+      "egress-port": "openflow1:1"
     },
-    "ane:as-link1": {
-      "next-hop-as": "as2",
-      "ingress-port": "openflow2:1",
-      "availbw": 100000000
+    {
+      "domain-id": "as2",
+      "ingress-port": "openflow2:1"
     },
-    "ane:as-link2": {
-      "next-hop-as": "as3",
-      "ingress-port": "openflow3:1",
-      "availbw": 100000000
+    {
+      "domain-id": "as2",
+      "ingress-port": "openflow2:2"
     },
-    "ane:as-link3": {
-      "next-hop-as": "as4",
-      "ingress-port": "openflow4:1",
-      "availbw": 100000000
+    {
+      "domain-id": "as3",
+      "ingress-port": "openflow3:1"
     }
-  }
+  ]
 }
 ```
 
@@ -194,7 +191,7 @@ Accept: application/alto-aggregation+json, application/alto-error+json
     },
     "flow2": {
       "ipv4:source": "10.0.1.101",
-      "ipv4:destination": "10.0.4.100",
+      "ipv4:destination": "10.0.3.100",
       "as:ingress": null
     }
   }
@@ -227,29 +224,26 @@ Content-Type: application/alto-aggregation+json
     }
   },
   "flow-cost-map": {
-    "flow1": ["ane:as-link0", "ane:as-link1"],
-    "flow2": ["ane:as-link0", "ane:as-link2", "ane:as-link3"]
+    "flow1": ["ane:as-path0", "ane:as-path1"],
+    "flow2": ["ane:as-path0", "ane:as-path2", "ane:as-path3"]
   },
   "property-map": {
-    "ane:as-link0": {
-      "next-hop-as": "as1",
+    "ane:as-path0": {
+      "domain-id": "as1",
       "ingress-port": null,
-      "availbw": 999999999999999
+      "egress-port": "openflow1:1"
     },
-    "ane:as-link1": {
-      "next-hop-as": "as2",
-      "ingress-port": "openflow2:1",
-      "availbw": 100000000
+    "ane:as-path1": {
+      "domain-id": "as2",
+      "ingress-port": "openflow2:1"
     },
-    "ane:as-link2": {
-      "next-hop-as": "as3",
-      "ingress-port": "openflow3:1",
-      "availbw": 100000000
+    "ane:as-path2": {
+      "domain-id": "as2",
+      "ingress-port": "openflow2:2"
     },
-    "ane:as-link3": {
-      "next-hop-as": "as4",
-      "ingress-port": "openflow4:1",
-      "availbw": 100000000
+    "ane:as-path3": {
+      "domain-id": "as3",
+      "ingress-port": "openflow3:1"
     }
   }
 }
@@ -301,8 +295,8 @@ Content-Type: application/alto-flowcost+json
 
   },
   "flow-cost-map": {
-    "flow1": ["ane:as-link0", "ane:as-link1"],
-    "flow2": ["ane:as-link0", "ane:as-link2", "ane:as-link3"]
+    "flow1": ["ane:as-path0", "ane:as-path1"],
+    "flow2": ["ane:as-path0", "ane:as-path2", "ane:as-path3"]
   }
 }
 
@@ -311,25 +305,22 @@ Content-Type: application/alto-propmap+json
 
 {
   "property-map": {
-    "ane:as-link0": {
-      "next-hop-as": "as1",
+    "ane:as-path0": {
+      "domain-id": "as1",
       "ingress-port": null,
-      "availbw": 999999999999999
+      "egress-port": "openflow1:1"
     },
-    "ane:as-link1": {
-      "next-hop-as": "as2",
-      "ingress-port": "openflow2:1",
-      "availbw": 100000000
+    "ane:as-path1": {
+      "domain-id": "as2",
+      "ingress-port": "openflow2:1"
     },
-    "ane:as-link2": {
-      "next-hop-as": "as3",
-      "ingress-port": "openflow3:1",
-      "availbw": 100000000
+    "ane:as-path2": {
+      "domain-id": "as2",
+      "ingress-port": "openflow2:2"
     },
-    "ane:as-link3": {
-      "next-hop-as": "as4",
-      "ingress-port": "openflow4:1",
-      "availbw": 100000000
+    "ane:as-path3": {
+      "domain-id": "as3",
+      "ingress-port": "openflow3:1"
     }
   }
 }
@@ -356,6 +347,11 @@ Accept: application/json
       "src": "10.0.1.100",
       "dst": "10.0.2.100",
       "ingress": "openflow2:1"
+    },
+    {
+      "src": "10.0.1.101",
+      "dst": "10.0.3.100",
+      "ingress": "openflow2:2"
     }
   ]
 }
@@ -369,14 +365,24 @@ Content-Length: [TBD]
 Content-Type: application/json
 
 {
-  "flow-cost-map": [
-    ["ane:ilink0", "ane:ilink1"],
+  "flow-resources": [
+    [0, 2, 3],
+    [1, 2, 4],
   ],
   "property-map": {
-    "ane:ilink0": {
+    {
+      "availbw": 100000000
+    },
+    {
+      "availbw": 100000000
+    },
+    {
       "availbw": 10000000
     },
-    "ane:ilink1": {
+    {
+      "availbw": 10000000
+    },
+    {
       "availbw": 10000000
     }
   }
@@ -404,6 +410,11 @@ Accept: application/alto-aggregation+json, application/alto-error+json
       "ipv4:source": "10.0.1.100",
       "ipv4:destination": "10.0.2.100",
       "as:ingress": "openflow2:1"
+    },
+    "flow2": {
+      "ipv4:source": "10.0.1.101",
+      "ipv4:destination": "10.0.3.100",
+      "as:ingress": "openflow2:2"
     }
   }
 }
@@ -435,13 +446,23 @@ Content-Type: application/alto-aggregation+json
     }
   },
   "flow-cost-map": {
-    "flow1": ["ane:ilink0", "ane:ilink1"],
+    "flow1": ["ane:elink0", "ane:ilink0", "ane:ilink1"],
+    "flow2": ["ane:elink1", "ane:ilink0", "ane:ilink2"]
   },
   "property-map": {
+    "ane:elink0": {
+      "availbw": 100000000
+    },
+    "ane:elink1": {
+      "availbw": 100000000
+    },
     "ane:ilink0": {
       "availbw": 10000000
     },
     "ane:ilink1": {
+      "availbw": 10000000
+    },
+    "ane:ilink2": {
       "availbw": 10000000
     }
   }
@@ -491,7 +512,8 @@ Content-Type: application/alto-flowcost+json
 
   },
   "flow-cost-map": {
-    "flow1": ["ane:ilink0", "ane:ilink1"]
+    "flow1": ["ane:elink0", "ane:ilink0", "ane:ilink1"],
+    "flow2": ["ane:elink1", "ane:ilink0", "ane:ilink2"]
   }
 }
 
@@ -500,10 +522,19 @@ Content-Type: application/alto-propmap+json
 
 {
   "property-map": {
-    "ane:as-link0": {
+    "ane:elink0": {
+      "availbw": 100000000
+    },
+    "ane:elink1": {
+      "availbw": 100000000
+    },
+    "ane:ilink0": {
       "availbw": 10000000
     },
-    "ane:as-link1": {
+    "ane:ilink1": {
+      "availbw": 10000000
+    },
+    "ane:ilink2": {
       "availbw": 10000000
     }
   }
