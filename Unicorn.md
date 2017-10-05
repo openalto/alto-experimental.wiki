@@ -76,15 +76,14 @@ definitions:
           $ref: "#/definitions/QuerySpec"
   PathQueryResponse:
     required:
-    - flow-paths
-    - path-property
+    - ingress-point-paths
+    //- path-property
     properties:
-      flow-paths:
-        $ref: "#/definitions/VectorArray"
-      path-property:
+      ingress-point-paths:
         type: array
         items:
-          $ref: "#/definitions/PathProperty"
+          $ref: "#/definitions/Ipv4Addr"
+
 paths:
   /as-path/lookup:
     post:
