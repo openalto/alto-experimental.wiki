@@ -55,17 +55,6 @@ definitions:
 
 ``` yml
 definitions:
-  PathProperty:
-    required:
-    - domain-id
-    - ingress-port
-    properties:
-      domain-id:
-        type: string
-      ingress-port:
-        type: string
-      egress-port:
-        type: string
   PathQueryRequest:
     required:
     - queries
@@ -77,7 +66,6 @@ definitions:
   PathQueryResponse:
     required:
     - ingress-point-paths
-    //- path-property
     properties:
       ingress-point-paths:
         type: array
