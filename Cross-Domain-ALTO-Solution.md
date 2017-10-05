@@ -30,12 +30,24 @@ Controller).
 
 ## Real-time Bandwidth Monitoring ##
 
+Cross-domain ALTO requires the **Real-time Bandwidth Monitoring** capability
+from the domain network management platform. The platform should provide a
+function which accepts a port id as the input and returns its available TX
+bandwidth (bps).
+
 ``` haskell
 data Port = Port String
 FetchBW :: Port -> Integer
 ```
 
 ## Path Management and Lookup ##
+
+Cross-domain ALTO requires the intra-domain **Path Lookup** capability from the
+domain network management platform. The platform should provide a function which
+accepts a flow specification and returns an array of **network element** id. The
+flow specification should include source IP, destination IP and domain ingress
+port at least. And each network element id can be used to query a properties
+mapping of a network element.
 
 ``` haskell
 data FlowSpec = Flow String String String
@@ -44,6 +56,11 @@ ElementProp :: String -> String -> a
 ```
 
 ## AS Next Hop Lookup ##
+
+Cross-domain ALTO requires the inter-domain **AS Next Hop Lookup** capability
+from the domain network management platform. THe platform should provide a
+function which accepts a flow specification and returns the domain next hop and
+its ingress port.
 
 ``` haskell
 data ASSpec = ASHop String String
@@ -80,9 +97,80 @@ Internet-Draft
 
 **Schema:**
 
-**Example:**
+**Simple Mode Example:**
 
-- Example Request
+If the media type in HTTP header is `application/json`, the cross-domain
+path query protocol uses the simple mode.
+
+- Request
+
+``` http
+POST /xdom-alto/as-path/lookup
+Host: as1.alto.example.com
+Content-Length: [TBD]
+Content-Type: application/json
+Accept: application/json
+
+{
+  "flows": {
+    "flow1": {
+      "src": "10.0.1.100",
+      "dst": "10.0.2.100",
+      "ingress": null
+    },
+    "flow2": {
+      "src": "10.0.1.101",
+      "dst": "10.0.4.100",
+      "ingress": null
+    }
+  }
+}
+```
+
+- Response
+
+``` http
+HTTP/1.1 200 OK
+Content-Length: [TBD]
+Content-Type: application/json
+
+{
+  "flow-cost-map": {
+    "flow1": ["ane:as-link0", "ane:as-link1"],
+    "flow2": ["ane:as-link0", "ane:as-link2", "ane:as-link3"]
+  },
+  "property-map": {
+    "ane:as-link0": {
+      "next-hop-as": "as1",
+      "ingress-port": null,
+      "availbw": 999999999999999
+    },
+    "ane:as-link1": {
+      "next-hop-as": "as2",
+      "ingress-port": "openflow2:1",
+      "availbw": 100000000
+    },
+    "ane:as-link2": {
+      "next-hop-as": "as3",
+      "ingress-port": "openflow3:1",
+      "availbw": 100000000
+    },
+    "ane:as-link3": {
+      "next-hop-as": "as4",
+      "ingress-port": "openflow4:1",
+      "availbw": 100000000
+    }
+  }
+}
+```
+
+**ALTO-Compatible Example:**
+
+The cross-domain path query protocol can be backward compatible with ALTO but
+extends the media type. The new media type `application/alto-aggregation+json`
+can allow the server combine multiple ALTO resources into a single response.
+
+- Request
 
 ``` http
 POST /xdom-alto/as-path/lookup
@@ -111,7 +199,7 @@ Accept: application/alto-aggregation+json, application/alto-error+json
 }
 ```
 
-- Example Response
+- Response
 
 ``` http
 HTTP/1.1 200 OK
@@ -144,7 +232,7 @@ Content-Type: application/alto-aggregation+json
     "ane:as-link0": {
       "next-hop-as": "as1",
       "ingress-port": null,
-      "availbw": Infinity
+      "availbw": 999999999999999
     },
     "ane:as-link1": {
       "next-hop-as": "as2",
@@ -165,20 +253,24 @@ Content-Type: application/alto-aggregation+json
 }
 ```
 
-- Multipart Supported Request (Optional)
+**Multipart Supported Example (Optional):**
+
+The cross-domain path query protocol can support HTTP multipart extension as an
+optional feature.
+
+- Request
 
 ``` http
 POST /xdom-alto/as-path/lookup
 Host: as1.alto.example.com
 Content-Length: [TBD]
 Content-Type: application/alto-flowcostparams+json
-Accept: multipart/related, application/alto-flowcost+json,
-        application/alto-propmap+json, application/alto-error+json
+Accept: multipart/related, application/alto-flowcost+json, application/alto-propmap+json, application/alto-error+json
 
 ...
 ```
 
-- Multipart Supported Response (Optional)
+- Response
 
 ``` http
 HTTP/1.1 200 OK
@@ -220,7 +312,7 @@ Content-Type: application/alto-propmap+json
     "ane:as-link0": {
       "next-hop-as": "as1",
       "ingress-port": null,
-      "availbw": Infinity
+      "availbw": 999999999999999
     },
     "ane:as-link1": {
       "next-hop-as": "as2",
@@ -245,7 +337,17 @@ Content-Type: application/alto-propmap+json
 
 **Schema:**
 
-**Example:**
+**Simple Mode Example:**
 
-- Example Request
-- Example Response
+- Request
+- Response
+
+**ALTO-Compatible Example:**
+
+- Request
+- Response
+
+**Multipart Supported Example (Optional):**
+
+- Request
+- Response
