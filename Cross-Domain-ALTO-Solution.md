@@ -95,9 +95,109 @@ Internet-Draft
 
 # ALTO in Cross-Domain Use Cases #
 
+## Basic Type Schema Definition ##
+
+``` yml
+definitions:
+  Ipv4Addr:
+    type: string
+    pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))$
+  FlowDesc:
+    required:
+    - src
+    - dst
+    - ingress
+    properties:
+      src:
+        $ref: "#/definitions/Ipv4Addr"
+      dst:
+        $ref: "#/definitions/Ipv4Addr"
+      ingress:
+        type: string
+  VectorArray:
+    type: array
+    items:
+      type: array
+      items:
+        type: integer
+  ErrorResponse:
+    properties:
+      meta:
+        properties:
+          code:
+            enum:
+            - E_SYNTAX
+            - E_MISSING_FIELD
+            - E_INVALID_FIELD_TYPE
+            - E_INVALID_FIELD_VALUE
+          message:
+            description: Provides the details of the error
+            type: string
+        required:
+        - code
+        type: object
+```
+
 ## Inter-Domain Path Query ##
 
 ### Schema ###
+
+``` yml
+definitions:
+  PathProperty:
+    required:
+    - domain-id
+    - ingress-port
+    properties:
+      domain-id:
+        type: string
+      ingress-port:
+        type: string
+      egress-port:
+        type: string
+  PathQueryRequest:
+    required:
+    - flows
+    properties:
+      flows:
+        type: array
+        items:
+          $ref: "#/definitions/FlowDesc"
+  PathQueryResponse:
+    required:
+    - flow-paths
+    - path-property
+    properties:
+      flow-paths:
+        $ref: "#/definitions/VectorArray"
+      path-property:
+        type: array
+        items:
+          $ref: "#/definitions/PathProperty"
+paths:
+  /as-path/lookup:
+    post:
+      description: "Make a recursive path query"
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      parameters:
+      - in: body
+        name: flows
+        required: true
+        schema:
+          $ref: "#/definitions/PathQueryRequest"
+      responses:
+        200:
+          description: Success
+          schema:
+            $ref: "#/definitions/PathQueryResponse"
+        default:
+          description: Error
+          schema:
+            $ref: "#/definitions/ErrorResponse"
+```
 
 ### Simple Mode Example ###
 
@@ -329,6 +429,58 @@ Content-Type: application/alto-propmap+json
 ## Intra-Domain Resource Query ##
 
 ### Schema ###
+
+``` yml
+definitions:
+  ResourceProperty:
+    required:
+    - availbw
+    properties:
+      availbw:
+        type: integer
+  ResourceQueryRequest:
+    required:
+    - flows
+    properties:
+      flows:
+        type: array
+        items:
+          $ref: "#/definitions/FlowDesc"
+  ResourceQueryResponse:
+    required:
+      - flow-paths
+      - path-property
+    properties:
+      flow-resources:
+        $ref: "#/definitions/VectorArray"
+      path-property:
+        type: array
+        items:
+          $ref: "#/definitions/ResourceProperty"
+paths:
+  /rsa/lookup:
+    post:
+      description: Returns resource state abstraction in simple mode
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      parameters:
+      - name: flows
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/PathQueryRequest"
+      responses:
+        200:
+          description: Success
+          schema:
+            $ref: "#/definitions/PathQueryResponse"
+        default:
+          description: Error
+          schema:
+            $ref: "#/definitions/ErrorResponse"
+```
 
 ### Simple Mode Example ###
 
