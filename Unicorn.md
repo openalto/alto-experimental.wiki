@@ -202,3 +202,59 @@ paths:
             $ref: "#/definitions/ErrorResponse"
 ```
 
+### Simple Mode Example ###
+
+**Request**
+
+``` http
+POST /xdom-alto/rsa/lookup
+Host: as2.alto.example.com
+Content-Length: [TBD]
+Content-Type: application/json
+Accept: application/json
+
+{
+  "queries": [
+    {
+      "flow": {
+        "srcIP": "10.0.1.100",
+        "dstIP": "10.0.2.100"
+      }
+      "ingress-point": "173.16.1.2"
+    },
+    {
+      "flow": {
+        "srcIP": "10.0.1.101",
+        "dstIP": "10.0.3.100"
+      }
+      "ingress-point": "173.16.1.2"
+    }
+  ]
+}
+```
+
+**Response**
+
+``` http
+HTTP/1.1 200 OK
+Content-Length: [TBD]
+Content-Type: application/json
+
+{
+  "flow-resources": [
+    [0, 1],
+    [0, 2],
+  ],
+  "resource-property": [
+    {
+      "availbw": 100000000
+    },
+    {
+      "availbw": 70000000
+    },
+    {
+      "availbw": 50000000
+    }
+  ]
+}
+```
