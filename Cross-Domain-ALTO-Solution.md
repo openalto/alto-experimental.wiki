@@ -25,8 +25,8 @@ optimization.
 # Basic Functionality #
 
 In order to support cross-domain resource optimization, the system require the
-following functionalities which should be provided by the platform (*e.g.* SDN
-Controller).
+following functionalities which should be provided by the related component
+(*e.g.* SDN Controller, Cross-domain Manager).
 
 ## Real-time Bandwidth Monitoring ##
 
@@ -58,7 +58,7 @@ ElementProp :: String -> String -> a
 ## AS Next Hop Lookup ##
 
 Cross-domain ALTO requires the inter-domain **AS Next Hop Lookup** capability
-from the domain network management platform. THe platform should provide a
+from the domain network management platform. The platform should provide a
 function which accepts a flow specification and returns the domain next hop and
 its ingress port.
 
@@ -67,6 +67,19 @@ data ASSpec = ASHop String String
 NextHop :: FlowSpec -> ASSpec
 ```
 
+## Reverse Service Lookup ##
+
+Cross-domain ALTO requires the **Reverse Service Lookup** capability from the
+cross-domain management. The cross-domain management should maintain the domain
+information and provide a function which accepts a domain ingress-point IP
+address as the input and returns the entry URI of the corresponding domain
+network manager.
+
+``` haskell
+import Data.Network.Address
+import Network.URI
+ServiceLookup :: IPv4 -> URI
+```
 
 
 # ALTO in Cross-Domain Use Cases #

@@ -24,7 +24,7 @@ definitions:
       flow:
         $ref: "#/definitions/FlowSpec"
       ingress-point:
-        $ref: "#/definitions/Ipv4Addr" or null (TODO-Q)
+        $ref: "#/definitions/Ipv4Addr"
   VectorArray:
     type: array
     items:
