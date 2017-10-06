@@ -219,14 +219,14 @@ Accept: application/json
       "flow": {
         "srcIP": "10.0.1.100",
         "dstIP": "10.0.2.100"
-      }
+      },
       "ingress-point": "173.16.1.2"
     },
     {
       "flow": {
         "srcIP": "10.0.1.101",
         "dstIP": "10.0.3.100"
-      }
+      },
       "ingress-point": "173.16.1.2"
     }
   ]
