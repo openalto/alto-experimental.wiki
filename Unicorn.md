@@ -258,3 +258,54 @@ Content-Type: application/json
   ]
 }
 ```
+
+## Controller Query
+
+### Schema
+
+``` yml
+definitions:
+  UrlQueryRequest:
+    required:
+    - ingress-port
+    properties:
+      ingress-port:
+        type: string
+        description: The IP address of an ingress port
+  UrlQueryResponse:
+    required:
+    - server-url
+    properties:
+      server-url:
+        type: string
+        description: The URL of a Unicorn domain server
+paths:
+  /unidom/lookup:
+    post:
+      description: Returns the URL for a Unicorn domain server (usually colocated with an SDN controller)
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      parameters:
+      - name: query
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/UrlQueryRequest"
+      responses:
+        200:
+          description: OK
+          schema:
+            $ref: "#/definitions/UrlQueryResponse"
+        default:
+          description: Error
+          schema:
+            $ref: "#/definitions/ErrorResponse"
+```
+
+### Simple Mode Example
+
+**Request**
+
+**Response**
