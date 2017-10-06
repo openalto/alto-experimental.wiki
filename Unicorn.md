@@ -62,7 +62,7 @@ definitions:
       queries:
         type: array
         items:
-          $ref: "#/definitions/QuerySpec"
+          $ref: "#/definitions/QueryDesc"
   PathQueryResponse:
     required:
     - ingress-point-paths
@@ -165,7 +165,7 @@ definitions:
       queries:
         type: array
         items:
-          $ref: "#/definitions/QuerySpec"
+          $ref: "#/definitions/QueryDesc"
   ResourceQueryResponse:
     required:
       - ane-paths
