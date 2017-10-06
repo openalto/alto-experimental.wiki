@@ -146,4 +146,59 @@ Content-Type: application/json
 }
 ```
 
+## Intra-Domain Resource Query ##
+
+### Schema ###
+
+``` yml
+definitions:
+  ResourceProperty:
+    required:
+    - availbw
+    properties:
+      availbw:
+        type: integer
+  ResourceQueryRequest:
+    required:
+    - queries
+    properties:
+      queries:
+        type: array
+        items:
+          $ref: "#/definitions/QuerySpec"
+  ResourceQueryResponse:
+    required:
+      - ane-paths
+      - ane-property
+    properties:
+      ane-paths:
+        $ref: "#/definitions/VectorArray"
+      ane-property:
+        type: array
+        items:
+          $ref: "#/definitions/ResourceProperty"
+paths:
+  /rsa/lookup:
+    post:
+      description: Returns resource state abstraction in simple mode
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      parameters:
+      - name: flows
+        in: body
+        required: true
+        schema:
+          $ref: "#/definitions/ResourceQueryRequest"
+      responses:
+        200:
+          description: Success
+          schema:
+            $ref: "#/definitions/ResourceQueryResponse"
+        default:
+          description: Error
+          schema:
+            $ref: "#/definitions/ErrorResponse"
+```
 
