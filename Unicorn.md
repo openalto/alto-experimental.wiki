@@ -117,14 +117,14 @@ Accept: application/json
       "flow": {
         "srcIP": "10.0.1.100",
         "dstIP": "10.0.2.100"
-      }
+      },
       "ingress-point": null
     },
     {
       "flow": {
         "srcIP": "10.0.1.101",
         "dstIP": "10.0.3.100"
-      }
+      },
       "ingress-point": null
     }
   ]
@@ -140,8 +140,8 @@ Content-Type: application/json
 
 {
   "ingress-point-paths": [
-    [173.16.1.2, 173.16.1.5],
-    [173.16.1.2, 173.17.2.5, 172.18.1.8]
+    ["173.16.1.2", "173.16.1.5"],
+    ["173.16.1.2", "173.17.2.5", "172.18.1.8"]
   ]
 }
 ```
