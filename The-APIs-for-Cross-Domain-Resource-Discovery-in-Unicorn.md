@@ -1,15 +1,13 @@
 The following YAML file presents the APIs for the cross-domain resource discovery process in Unicorn.
 
-```
-
-
+``` yaml
 swagger: '2.0'
 info:
   title: Unicorn API
   description: Cross-domain path and resource discovery
-  version: "1.0.0"
+  version: "0.1.1"
 # the domain of the service
-host: example.unicorn.com
+host: unicorn.example.com
 # array of all schemes that your API supports
 schemes:
   - http
@@ -68,8 +66,10 @@ paths:
             
 definitions:
   Ipv4Addr:
-    type: string
-    pattern: ^([0-9]{1,3}\.){3}[0-9]{1,3}(\/([0-9]|[1-2][0-9]|3[0-2]))?|$
+    allOf:
+      - type: string
+        pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
+      - type: 'null'
   NextIngressPath:
     type: array
     items:
@@ -158,5 +158,4 @@ definitions:
         required:
         - code
         type: object
-  
 ```
