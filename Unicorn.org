@@ -1,4 +1,4 @@
-'''
+```
 
 swagger: '2.0'
 info:
@@ -153,4 +153,4 @@ definitions:
         type: object
   
 
-'''
+```
