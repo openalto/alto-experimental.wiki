@@ -1,3 +1,5 @@
+The following YAML file presents the APIs for the cross-domain resource discovery process in Unicorn.
+
 ```
 
 swagger: '2.0'
