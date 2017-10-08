@@ -7,16 +7,17 @@ info:
   description: Cross-domain path and resource discovery
   version: "0.1.1"
 # the domain of the service
-host: unicorn.example.com
+host: snlab.org:8080
 # array of all schemes that your API supports
 schemes:
   - http
+  - https
 # will be prefixed to all paths
-basePath: /v1
+basePath: /v1/unicorn
 produces:
   - application/json
 paths:
-  /pathQuery:
+  /query/path:
     post:
       description: "query the ingress point of the next domain"
       consumes:
@@ -40,7 +41,7 @@ paths:
           schema:
             $ref: "#/definitions/ErrorResponse"
             
-  /resourceQuery:
+  /query/resource:
     post:
       description: "query the resource availability of the current domain for a given set of flows"
       consumes:
@@ -66,17 +67,17 @@ paths:
             
 definitions:
   Ipv4Addr:
-    allOf:
-      - type: string
-        pattern: ^(([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])$
-      - type: 'null'
+    type: string
+    pattern: ^((([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])\.){3}([0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5]))|$
   NextIngressPath:
     type: array
     items:
       $ref: "#/definitions/Ipv4Addr"
   PortNumber:
-    type: string
-    pattern: (?:6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{1,3}|[0-9])$
+    type: integer
+    format: int32
+    minimum: 0
+    maximum: 65535
   FlowSpec:
     type: object
     required: [dstIP]
@@ -106,6 +107,8 @@ definitions:
       availbw:
         type: integer
         format: int32
+    example:
+      availbw: 1000000
   ANEFlowCoefficient:
     type: object
     required: [flowid, coefficient]
@@ -116,20 +119,44 @@ definitions:
       coefficient:
         type: number
         format: double
+    example:
+      flowid: 1
+      coefficient: 0.5
   ANEFlowVector:
     type: array
     items: 
       $ref: "#/definitions/ANEFlowCoefficient"
+    example: 
+    - flowid: 1
+      coefficient: 0.5
+    - flowid: 2
+      coefficient: 1
   QueryRequests:
     type: array
     description: each item provides the specifications of a flow and from where it will enter the current domain.
     items:
       $ref: "#/definitions/QueryDesc"
+    example:
+    - flow:
+        dstIP: "192.168.1.100"
+        srcIP: "192.168.2.100"
+        dstPort: 54321
+        protocol: "tcp"
+      ingress-point: ""
+    - flow:
+        dstIP: "192.168.2.101"
+        srcIP: "192.168.3.101"
+        dstPort: 8080
+        protocol: "tcp"
+      ingress-point: "172.17.0.2"
   PathQueryResponse:
     type: array
     description: each item represents the ingress point from where the corresponding flow should enter the next domain.
     items: 
-      $ref: "#/definitions/NextIngressPath"
+      $ref: "#/definitions/Ipv4Addr"
+    example:
+    - "172.18.0.3"
+    - "172.18.0.4"
   ResourceQueryResponse:
     type: object
     required: [ane-matrix, anes]
@@ -142,11 +169,23 @@ definitions:
         type: array
         items: 
           $ref: "#/definitions/ANE"
+    example:
+      ane-matrix:
+      - - flowid: 1
+          coefficient: 0.5
+        - flowid: 2
+          coefficient: 1
+      - - flowid: 1
+          coefficient: 0.5
+      anes:
+      - availbw: 1000000
+      - availbw: 700000
   ErrorResponse:
     properties:
       meta:
         properties:
           code:
+            type: string
             enum:
             - E_SYNTAX
             - E_MISSING_FIELD
