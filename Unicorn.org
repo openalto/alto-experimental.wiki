@@ -4,14 +4,11 @@ info:
   title: Unicorn API
   description: Cross-domain path and resource discovery
   version: "1.0.0"
-
 # the domain of the service
 host: example.unicorn.com
-
 # array of all schemes that your API supports
 schemes:
   - http
-
 # will be prefixed to all paths
 basePath: /v1
 produces:
