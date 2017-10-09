@@ -1,5 +1,10 @@
 The following YAML file presents the APIs for the cross-domain resource discovery process in Unicorn.
 
+You can check the API in the visual mode from our
+[SwaggerHub](https://app.swaggerhub.com/apis/openalto/unicorn-api/0.1.1).
+
+Or you can also try our demo API in [this link](http://snlab.org:8080/docs/).
+
 ``` yaml
 swagger: '2.0'
 info:
@@ -40,7 +45,6 @@ paths:
           description: Error
           schema:
             $ref: "#/definitions/ErrorResponse"
-            
   /query/resource:
     post:
       description: "query the resource availability of the current domain for a given set of flows"
@@ -64,7 +68,6 @@ paths:
           description: Error
           schema:
             $ref: "#/definitions/ErrorResponse"
-            
 definitions:
   Ipv4Addr:
     type: string
@@ -167,11 +170,11 @@ definitions:
           $ref: "#/definitions/ANE"
     example:
       ane-matrix:
-      - - flowid: 1
+        - flowid: 1
           coefficient: 0.5
         - flowid: 2
           coefficient: 1
-      - - flowid: 1
+        - flowid: 1
           coefficient: 0.5
       anes:
       - availbw: 1000000
