@@ -1,9 +1,16 @@
-The following YAML file presents the APIs for the cross-domain resource discovery process in Unicorn.
+The following YAML file presents the APIs for the cross-domain resource
+discovery process in Unicorn.
 
-You can check the API in the visual mode from our
+You can check develop version of the API in the visual mode from our
 [SwaggerHub](https://app.swaggerhub.com/apis/openalto/unicorn-api/0.1.1).
 
+Check the latest stable version of the API from [this
+link](https://github.com/openalto/alto-swagger/tree/spec/api/ext).
+
 Or you can also try our demo API in [this link](http://snlab.org:8080/docs/).
+
+> NOTE: The following specification may be out-of-date, please check the link
+> of our SwaggerHub and GitHub repo to find the latest API specification.
 
 ``` yaml
 swagger: '2.0'
